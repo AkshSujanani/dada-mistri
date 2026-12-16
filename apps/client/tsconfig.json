@@ -1,0 +1,10 @@
+{
+  // INV-04: browser types only, so Node globals fail to compile here.
+  // Tests and vite.config.ts need Node types and are checked by test/tsconfig.json instead.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
+  },
+  "include": ["src/**/*.ts"]
+}

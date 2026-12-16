@@ -1,0 +1,20 @@
+{
+  "name": "@dada-mistri/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run --root ../.. apps/server"
+  },
+  "dependencies": {
+    "@dada-mistri/shared": "0.1.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2"
+  }
+}

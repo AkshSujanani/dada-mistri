@@ -20,7 +20,9 @@ These are the foundational rules shared across the game:
 | **Grandpa's Limits** | **Cannot crawl** in tunnels; **hard of seeing**; hunts primarily via **noise** |
 | **Grandpa's Power** | Can **spawn in rooms by walking through walls** |
 | **Interactive Props** | **Furniture makes noise** when bumped into; objects can be picked up and thrown |
+| **Inventory** | **1 active inventory slot** per player (forces teamwork & tactical item swaps) |
 | **Room Capacity** | Max **7 active players** + Max **3 spectators** in the spectator lobby (10 max connections/room) |
+| **Tech & Architecture** | **TypeScript + Babylon.js** (Stylized/Realistic PBR) with a **Thin Authoritative Server + Heavy Client Compute** |
 
 ---
 
@@ -41,11 +43,16 @@ Each hosted game room strictly enforces two pools:
 1. **Active Players (Max 7):** Survivors spawned inside the castle competing (in *Survival*) or cooperating (in *Escape*).
 2. **Spectator Lobby (Max 3):** Dedicated spectator slots for friends/watchers joining the room without taking a survivor seat.
 
-### Lobby & Mode Selection
-- Host creates/shares a room code and selects the **Game Mode**:
-  - **Survival (Battle Royale):** Fast-paced last-survivor-standing mode with escalation timers and object-throwing sabotage.
-  - **Escape (Co-op):** Team puzzle and bridge-building escape against Dada Mistri.
-- Optional lobby modifiers: difficulty preset, stair-shift pace, and Survival lockdown speed.
+### Lobby & Room Admin Controls
+- Host (Room Admin) creates/shares a room code and configures pre-match settings:
+  - **Game Mode:**
+    - **Survival (Battle Royale):** Fast-paced last-survivor-standing mode with escalation timers and sabotage warfare.
+    - **Escape (Co-op):** Team puzzle and Storey 1 bridge-building escape against Dada Mistri.
+  - **Catch / Elimination System (Admin Choice):**
+    - **Capture System (Masonry Cell):** Caught players are locked inside a stone cage/cell rather than immediately eliminated.
+    - **Classic *Granny* Multi-Strike (2 Lives):** Players have **2 lives**—getting caught on Life 1 drops their held item and respawns them in a holding room; getting caught on Life 2 eliminates them.
+  - **Proximity Voice Chat (Admin Toggle):** Room Admin can enable or disable **WebRTC Proximity Voice Chat** before the match starts (with text/quick-ping wheel always available as fallback). When enabled, speaking loudly also feeds Dada Mistri's noise detection!
+  - **Optional Pace Modifiers:** Stair-shift cadence and Survival fog lockdown speed.
 
 ### Spectator Features
 - **POV Switching:** Cycle between first-person cameras of active players.
@@ -65,19 +72,22 @@ Each hosted game room strictly enforces two pools:
 #### Fast-Paced Escalation (Anti-Boring Design)
 Because slow stealth across 5 large storeys can stall if players hide in opposite corners, *Survival* enforces continuous pressure targeting crisp **6–8 minute** matches:
 1. **Progressive Storey Lockdown (Closing Mortar Fog):** On a visible countdown (e.g., every `75–90 seconds`), outer storeys (starting with Storey 5 and/or Storey 1) fill with suffocating lime/mortar fog, forcing survivors onto fewer shared floors where confrontations are inevitable.
-2. **Accelerated Shifting Stairs:** Staircases shift every `25–40 seconds`, constantly breaking camp routes and forcing movement.
-3. **Escalating Dada Mistri:** Every minute, Dada Mistri's hearing radius, movement speed, and wall-phase ambush frequency increase.
-4. **Anti-Camp Pulse:** Remaining silent and stationary in one spot or tunnel for too long triggers loud mortar-dust coughing or sputtering lantern sparks, revealing approximate direction.
-5. **Quick Elimination:** Getting caught results in **instant elimination** (default for snappy Battle Royale pacing) or a configurable **2-strike** limit—with **no teammate rescue cages**—sending eliminated players straight to spectator view.
+2. **Sudden-Death Final Ward:** Once only 2–3 survivors remain (or in the final `90 seconds`), shifting stairs lock onto the final active zone and Dada Mistri enters relentless hunt mode so matches never stalemate.
+3. **Accelerated Shifting Stairs:** Staircases shift every `25–40 seconds`, constantly breaking camp routes and forcing movement.
+4. **Escalating Dada Mistri:** Every minute, Dada Mistri's hearing radius, patrol speed, and wall-phase ambush frequency increase.
+5. **Anti-Camp Pulse:** Remaining silent and stationary in one spot or tunnel for too long triggers loud mortar-dust coughing and sputtering lantern sparks, revealing approximate direction.
+6. **Catch & Elimination (Admin-Selected):**
+   - *Classic Granny Multi-Strike (2 Lives):* 1st catch knocks you out, drops your held sabotage item, and respawns you on an active storey on your final life; 2nd catch eliminates you to spectator view.
+   - *Capture System:* Caught players are sealed in a noisy masonry cell within an active zone and must loudly force/pick the lock (risking immediate wall-phase ambush or closing fog) within a rescue/escape window before elimination.
 
-#### Sabotage & Throwable Objects
-Players cannot kill each other directly with weapons; instead, **Dada Mistri is the executioner** and players weaponize **noise** against rivals:
-- **Pick Up & Throw:** Players can pick up loose castle clutter (bricks, metal paint buckets, glass bottles, tin cans, hammers, ceramic pots) and throw them near opponents.
-- **Sound Trap Detonation:** On impact, thrown objects shatter or clang loudly, emitting a high-priority noise spike `(x, y, z, storey, loudness)` that immediately attracts Dada Mistri—and often triggers a wall-phase spawn straight into the victim's room.
-- **Direct Tactical Disruption:**
-  - *Near-Miss / Body Hit:* Hitting or landing right next to a rival causes a brief **micro-stumble & dust flash** (staggering their sprint without dealing HP damage).
-  - *Environmental Sabotage:* Slamming doors shut, knocking heavy furniture near a hiding rival, or shutting a secret wall panel behind yourself while slipping into a crawl tunnel.
-- **Carry Tradeoff:** Carrying heavy throwables (bricks, buckets) occupies an active hand slot and slightly lowers sprint speed or clinks if bumped; lighter bottles/cans throw faster and shatter loudest.
+#### Sabotage Arsenal & Tactical Features (1 Inventory Slot)
+Players cannot kill each other directly with weapons; instead, **Dada Mistri is the executioner** and players weaponize **noise, darkness, and geometry** against rivals while limited to **1 active inventory slot**:
+- **Pick Up & Throw Noise Traps:** Pick up loose castle clutter (bricks, metal paint buckets, glass bottles, tin cans, hammers, ceramic pots) and throw them near opponents. On impact, thrown objects shatter or clang loudly, emitting a high-priority noise spike `(x, y, z, storey, loudness)` that immediately attracts Dada Mistri—and often triggers a wall-phase ambush straight into the victim's room.
+- **Kickable Floor Debris:** Even while your single inventory slot is full, sprinting into or pressing Kick on loose tin cans or buckets sends them clattering down hallways or stairwells toward another player.
+- **Vision & Dust Disruption:** Throwing a **chalk/cement dust pouch** or smashing a **wet mortar clump** near a rival coats their screen in dust and briefly flickers/dims their flashlight, forcing them to stumble blindly into noise-making furniture.
+- **Door Slamming & Panel Locking:** Slam doors shut or snap secret wall panels closed behind you to trap a rival inside a room as Dada Mistri phases through the masonry—while you slip away through a crawl tunnel.
+- **Doorway Sound Baits / Wind-Up Clatter:** Rare high-value sabotage props (e.g., loose floorboard chimes or wind-up mason bells) can be armed at choke points and staircases so the next rival passing through triggers a loud acoustic flare.
+- **Single-Slot Scavenge Loop:** Because players hold only **1 item at a time**, throwing or placing a sabotage item leaves your hand free to immediately grab fresh clutter or swap on the fly during chases.
 
 ---
 
@@ -98,19 +108,19 @@ flowchart TD
     M -->|"Complete Bridge (Noisy Construction)"| E["Surviving Players Escape"]
 ```
 
-#### Step 1 — Gather Bridge Materials & Tools
-Survivors must locate and haul four essential components scattered across the 5 storeys (and hidden rooms) to the **Bridge Construction Site** (e.g., the broken Courtyard Moat Bridge on Storey 1):
+#### Step 1 — Gather Bridge Materials & Tools (1 Inventory Slot Each)
+Survivors must locate and haul four essential components scattered across the 5 storeys (and hidden rooms) to the **Storey 1 Courtyard Bridge Site**—made tense by each player having **only 1 inventory slot**:
 1. **Bricks:** Multiple heavy stacks/bundles distributed across rooms (slower movement while carrying; bulky cargo cannot fit through narrow crawl tunnels).
 2. **Cement:** Bags of dry mason's cement—cannot bind bricks without water.
 3. **Mason's Tools:** Mixing pan/bucket, trowel, and mallet/spirit level needed to prepare mortar and lay brick courses.
-4. **Hose:** Flexible coiled hose required to tap water from the **Hidden Faucet**.
+4. **Physical Hose:** Flexible coiled hose required to tap water from the **Hidden Faucet** and run it physically to the Storey 1 mortar mixing station.
 
 #### Step 2 — Unlock the Hidden Faucet (Two Doors + Two Keys + Ever-Changing Puzzles)
-The **Hidden Faucet** is sealed inside a secret masonry vault behind **two locked doors** (Door 1 and Door 2). Opening each door requires **both**:
+The **Hidden Faucet** is sealed inside a secret masonry vault on **Storey 1 / lower courtyard wing** behind **two locked doors** (Door 1 and Door 2). Opening each door requires **both**:
 - Its corresponding **Flying Key** (`Key 1` for Door 1, `Key 2` for Door 2), AND
 - Solving an **Ever-Changing Puzzle** mounted beside the lock.
 
-Once both doors are opened, players enter the chamber, attach the **Hose** to the **Hidden Faucet**, and turn the valve to supply water (either running the hose to the nearby courtyard mixing station or feeding the castle standpipe connected to the bridge site).
+Once both doors are opened, players enter the chamber, attach the **physical hose** to the **Hidden Faucet**, unreel/route the hose line to the Storey 1 bridge mixing station, and open the valve to hydrate the cement. (Leaving the pressurized hose vulnerable creates an additional objective—teammates may need to guard or reconnect it if disrupted!)
 
 #### Step 3 — Ever-Changing Puzzles
 To prevent memorization across runs or brute-forcing under pressure:
@@ -138,9 +148,10 @@ Neither key sits politely on a shelf waiting forever:
 - At the bridge site, players combine **water (hose + faucet) + cement + tools** to mix wet mortar, then lay **bricks** across the gap in stages.
 - **Climax Tension:** Mixing mortar and laying bricks generates **sustained medium-high construction noise**, alerting Dada Mistri to converge on the bridge site while teammates either hold/lure him away with decoys or squeeze out the final brick courses to trigger the team escape!
 
-#### Escape Capture & Rescue Options (To Finalize)
-- **Option A — Masonry Cage / Cell Rescue (Recommended for 7 players):** Caught players are sealed inside a stone cell (up to a capture limit, e.g., 2–3 captures before permanent elimination). Teammates can unlock the cell to rescue them and recover dropped supplies.
-- **Option B — Multi-Strike System (Classic *Granny*):** Each survivor has 3 strikes; getting caught drops held items and respawns them in a holding room until strikes run out.
+#### Escape Capture & Elimination Options (Admin Choice)
+The Room Admin selects one of two rules before the match starts:
+- **Option A — Capture System (Masonry Cage / Cell Rescue):** Caught players are sealed inside a stone cell instead of immediately losing the match. Teammates can unlock the cell to rescue them and recover dropped supplies.
+- **Option B — Classic *Granny* Multi-Strike (2 Lives):** Each survivor has **2 lives**. Getting caught on Life 1 drops their held item (1-slot inventory) and respawns them in a holding room; getting caught on Life 2 eliminates them to spectator view.
 
 ---
 
@@ -149,7 +160,7 @@ Neither key sits politely on a shelf waiting forever:
 ### Distinct Storey Identities
 Giving each of the 5 floors a memorable architectural theme helps players orient themselves even when staircases move:
 
-1. **Storey 1 — Foundation Hall & Bridge Chasm:** Grand stone foyer, collapsed exit moat/bridge construction site, nearby outer vault approach (candidate location for the dual-locked Hidden Faucet wing), heavy iron buckets, storage alcoves.
+1. **Storey 1 — Foundation Hall & Bridge Chasm:** Grand stone foyer, the **Storey 1 Courtyard Bridge construction site**, and the concealed wing housing the dual-locked **Hidden Faucet Chamber** (so the physical hose can route directly to the bridge mixer), plus heavy iron buckets and storage alcoves.
 2. **Storey 2 — Living Quarters & Dining Wing:** Long banquet tables, wooden chairs, fragile crockery, wall portraits concealing secret switches.
 3. **Storey 3 — The Mason's Workshop:** Timber scaffolding, stacked bricks, cement sacks, mortar tubs, paint cans, tools, and wall blueprints hinting at puzzle ciphers and hidden rooms.
 4. **Storey 4 — Servants' Labyrinth:** Narrow hallways, dense furniture obstacles, highest concentration of **hidden rooms and crawl tunnels**.
@@ -229,10 +240,12 @@ Interactive props and world actions drive tension across both modes:
 | **Bumping small props** (stools, bowls, loose bricks) | Medium | Audible clatter across the room & nearby hall; draws Dada Mistri to investigate |
 | **Bumping heavy / loud props** (metal paint buckets, timber stacks, glass cabinets, loose scaffolding) | **High** | Loud echoing crash heard across multiple rooms & adjacent storeys; can trigger wall-phase arrival |
 | **Sprinting into furniture** | **Very High + Micro-Stumble** | Knocks prop over loudly and briefly slows the player |
-| **Thrown Sabotage Objects** *(Survival & Escape decoys)* | **High–Very High** | Thrown bottles/buckets/bricks shatter or clang at impact coordinates, redirecting Dada Mistri onto an opponent (or away from a goal) + micro-stagger on direct/close hit |
-| **Doors / Secret Panels** | Low–Medium | Creaking hinges or grinding stone if opened fast; quieter if opened while crouched |
+| **Thrown Sabotage Objects** *(Survival & Escape decoys)* | **High–Very High** | Thrown bottles/buckets/bricks shatter or clang at impact coordinates, redirecting Dada Mistri onto an opponent (or away from a goal) + dust/micro-stagger on direct/close hit |
+| **Kickable Debris & Sound Baits** *(Survival)* | **Medium–High** | Kicking cans/buckets down halls or tripping doorway chimes triggers remote noise lures without spending your inventory slot |
+| **Doors / Secret Panels (Normal vs Slammed)** | Low–High | Quiet when crouched; slamming a door or locking a panel shut behind a rival makes loud echoing thuds |
 | **Failed Puzzle Alarm** *(Escape)* | **Very High** | Loud metallic latch clank alerts Dada Mistri to the Hidden Faucet doors and scrambles the puzzle |
-| **Bridge Mortar Mixing & Brick Laying** *(Escape)* | **Medium–High (Sustained)** | Continuous scraping/tapping sound draws Dada Mistri toward the escape bridge during construction |
+| **Bridge Mortar Mixing & Brick Laying** *(Escape)* | **Medium–High (Sustained)** | Continuous scraping/tapping sound draws Dada Mistri toward the Storey 1 bridge during construction |
+| **Proximity Voice Chat** *(When Admin-Enabled)* | Low–High | Whispering stays local; shouting or panicking on mic triggers noise events that attract Dada Mistri |
 
 ### Player Audio-Visual Feedback
 - Minimalist **Sound Ripple / Noise Meter** on the HUD showing how loud your current action (or nearby thrown object) is.
@@ -240,44 +253,48 @@ Interactive props and world actions drive tension across both modes:
 
 ---
 
-## 9. Technical & Architecture Notes (For Developer Discussion)
+## 9. Technical & Architecture Notes (Locked Stack)
 
-### Suggested Web Tech Stack Options
-- **3D Rendering Engine:**
-  - **Three.js** (lightweight, huge ecosystem, easy React Three Fiber integration if desired) OR
-  - **Babylon.js** (built-in physics/audio helpers, strong tooling) OR
-  - **PlayCanvas** (entity-component editor great for rapid level blocking).
-- **Multiplayer & State Sync:**
-  - **Colyseus (Node.js/TypeScript)** — Built-in room management (easy to enforce `maxPlayers = 7` + `maxSpectators = 3`), schema-based binary state sync, and room codes.
-  - Alternative: **Socket.IO / uWebSockets.js** with custom authoritative tick loop (e.g., 20 Hz state broadcast).
-- **Physics / Collisions:**
-  - **Rapier3D (WASM)** or lightweight server-side capsule/AABB collision for player movement, crouch/crawl height checks, bump velocity triggers on furniture, and server-validated projectile arcs for thrown sabotage objects.
+### Confirmed Architecture: Thin Authoritative Server + Heavy Client Compute
+To maximize anti-cheat fairness and avoid host-disconnect bugs while offloading heavy graphics/audio/VFX to players' hardware:
+- **Browser Client (Heavy Compute):** **TypeScript + Babylon.js** running **Stylized / Realistic PBR** rendering (dynamic shadows, volumetric fog, lime-dust particles), 3D spatial Web Audio (HRTF), input smoothing, and local visual debris physics.
+- **Authoritative Server (Thin Logic):** **Node.js + TypeScript** (e.g., **Colyseus** or **Socket.IO**) handling low-CPU truth: room caps (`7 players + 3 spectators`), pre-match admin toggles, Survival/Escape state machines, shifting-stair schedules, Dada Mistri AI & noise priority queue, procedural puzzle verification, 2-minute flying key splines, and lightweight server-side capsule/AABB collision + throwable impact validation.
+- **Shared TypeScript Core:** Shared `packages/shared` types, castle room/floor geometry bounds, puzzle schemas, and stair graph constants keep client and server strictly synchronized.
+- **Castle Layout Strategy (Hand-Crafted + Randomized Variations):** A **hand-crafted 5-storey castle** with randomized supply/key spawns, randomized secret-panel triggers, and dynamic shifting staircase states—ensuring reliable collision, tight crawl-tunnel clearances, and clean wall-phase navmesh links for easy multiplayer debugging.
+- **Voice Chat (Admin-Toggleable):** **WebRTC Proximity Voice Chat** toggled by the Room Admin before a match (peer-to-peer audio routed/signaled through the room; client mic volume telemetry feeds server noise alerts so loud talking attracts Dada Mistri).
 
 ### Mode-Specific Engineering Systems
-- **Mode State Machine:** Shared castle/AI/networking core wrapped by `SurvivalModeController` (escalation clock, storey fog lockdown, sabotage scoring/winner detection) and `EscapeModeController` (bridge build stages, faucet/hose connection state, dual-door state, key scheduler).
+- **Mode State Machine:** Shared castle/AI/networking core wrapped by `SurvivalModeController` (escalation clock, storey fog lockdown, sabotage traps/dust disruption, winner detection) and `EscapeModeController` (Storey 1 bridge build stages, physical hose attachment & routing state, dual-door state, alternating 2-min key scheduler).
 - **Navigation Across Dynamic Stairs:** Multi-floor NavMesh / waypoint graph with **dynamic bridge links** updated immediately when stairs shift, plus weighted `WallPhase` cross-room shortcuts for Dada Mistri.
 - **Spline-Based Flying Keys:** Server-driven Bezier/Catmull-Rom flight paths ignoring wall colliders so keys visually pass through walls. While `key.state === "FLYING"`, `canPickup = false` is enforced server-side and nearby clients receive short audio-visual glimpse events.
 - **Procedural Puzzle Engine:** Seeded puzzle generators (`SymbolCipher`, `BrickBalance`, `GearTumbler`, `PipeValve`) that regenerate on match start, wrong attempts, or timeout/stair-shift mutations.
-- **Voice Chat (Optional Bonus):** **WebRTC Proximity Voice Chat** where speaking loudly also feeds into the noise system and attracts Dada Mistri (with a text/quick-ping fallback for mic-less players).
 
 ### Proposed Development Phases
-1. **Milestone 1 — Core Prototype (Single Floor):** 1 room cluster, bumpable furniture + throwable noise objects, Dada Mistri blind + noise-seeking + wall-phasing prototype.
-2. **Milestone 2 — Multiplayer & Lobby:** Room server enforcing 7 players + 3 spectators, mode selection (`Survival` / `Escape`), crouch/crawl sync, spectator camera switching.
-3. **Milestone 3 — 5-Storey Castle & Shifting Stairs:** Full 5-floor blockout, Hogwarts stair scheduler + telegraphs, hidden rooms & crawl tunnels.
+1. **Milestone 1 — Core Prototype (Single Floor):** TypeScript monorepo + Babylon.js PBR blockout of 1 room cluster, 1-slot pickup/throw + bumpable furniture, Dada Mistri blind + noise-seeking + wall-phasing prototype.
+2. **Milestone 2 — Multiplayer & Admin Lobby:** Authoritative TS server enforcing 7 players + 3 spectators, admin toggles (Mode, Capture vs 2-Life Multi-Strike, Proximity Voice Chat), crouch/crawl sync, spectator camera switching.
+3. **Milestone 3 — Hand-Crafted 5-Storey Castle & Shifting Stairs:** Full 5-floor layout, Hogwarts stair scheduler + telegraphs, hidden rooms & crawl tunnels.
 4. **Milestone 4 — Mode Mechanics (Survival & Escape):**
-   - *Survival:* Storey fog lockdown, fast escalation curves, throwable sabotage polish.
-   - *Escape:* Flying 2-minute wall-phasing keys, two doors with ever-changing puzzles, Hidden Faucet + hose hookup, bricks/cement/tools bridge construction.
-5. **Milestone 5 — Audio, Atmosphere & Playtesting:** 3D spatial audio, lighting/dust VFX, balance tuning across both modes.
+   - *Survival:* Storey fog lockdown, sudden-death ward, sabotage arsenal (throwables, kickable debris, dust disruption, door slams, sound baits).
+   - *Escape:* Alternating 2-minute wall-phasing flying keys, two doors with ever-changing puzzles, Storey 1 Hidden Faucet + physical hose hookup, bricks/cement/tools bridge construction.
+5. **Milestone 5 — PBR Polish, Spatial Audio & Playtesting:** PBR materials/lighting, 3D spatial audio, WebRTC voice tuning, and playtesting across both modes.
 
 ---
 
-## 10. Open Decisions to Discuss Together
+## 10. Locked Decisions & Configurable Room Settings
 
-Before starting implementation, let's align on:
-1. **Tech Stack:** Three.js (+ Colyseus) vs Babylon.js vs PlayCanvas?
-2. **Visual Style:** Retro PS1 / gritty low-poly horror (fast to model, great horror vibe, runs smoothly on any browser) vs realistic/stylized PBR?
-3. **Escape Bridge & Hose Routing:** Should the Escape bridge be on **Storey 1** (courtyard chasm) or **Storey 5** (skybridge), and should the **Hidden Faucet** connect directly via a stretchable hose or feed an internal standpipe to the bridge mixer?
-4. **Survival Catch & Escalation Rules:** Instant elimination vs 2-strike rule in *Survival*, and whether to combine **Storey Lockdown Fog** + **Anti-Camp Pulse** or use one primary anti-stall mechanism?
-5. **Escape Capture Rule:** Masonry Cage/Cell rescue system vs classic *Granny* multi-strike system?
-6. **Flying Key Cadence Edge Case:** Confirm staggered alternating 2-minute flight ticks (`2:00` Key 1 -> `4:00` Key 2 -> `6:00` Key 1...) vs independent 2-minute timers once both keys have launched.
-7. **Castle Layout & Comms:** Hand-crafted 5-storey castle with randomized spawn/door variations vs semi-procedural rooms; WebRTC proximity voice chat vs quick-ping/text only?
+### Locked Design & Tech Decisions
+- **Stack & Rendering:** **TypeScript + Babylon.js** (**Stylized / Realistic PBR**) with a **Thin Authoritative Server + Heavy Client Compute**.
+- **Castle Authoring:** **Hand-crafted 5-storey layout** with randomized item spawns, secret switches, and shifting stair pairings.
+- **Inventory:** **1 active inventory slot** per player across both modes.
+- **Escape Bridge & Faucet:** Bridge located on **Storey 1**; **Hidden Faucet** connects to the bridge mixing site via a **physical hose**.
+- **Flying Key Cadence:** **Alternating 2-minute flights** (`2:00` Key 1 -> `4:00` Key 2 -> `6:00` Key 1...) until picked up.
+
+### Room Admin Pre-Match Settings
+- **Game Mode:** `Survival (Battle Royale)` or `Escape (Co-op)`
+- **Catch / Elimination Rule:** `Capture System (Masonry Cell)` or `Classic Granny Multi-Strike (2 Lives)`
+- **Proximity Voice Chat:** `Enabled` (mic loudness alerts Dada Mistri) or `Disabled` (quick-ping/text only)
+
+### Remaining Minor Details to Tune During Milestone 1–4
+1. **Node.js Server Library:** `Colyseus` (built-in room schemas & 7p/3s seat management) vs `Socket.IO` + custom tick loop.
+2. **Physical Hose Routing Behavior:** Whether the hose stretches continuously along waypoints from the Storey 1 Faucet to the bridge or snaps between fixed wall hooks/floor channels (and whether Dada Mistri or rivals can pull/unplug it).
+3. **Lobby Pace Presets:** Exact timer values for stair shifts and Survival fog lockdown intervals after initial playtesting.

@@ -1,0 +1,85 @@
+.touch-controls {
+  position: absolute;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  --stick: clamp(100px, 33dvh, 164px);
+  --edge: clamp(8px, 2vw, 28px);
+  pointer-events: none;
+  user-select: none;
+}
+.touch-controls button {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid rgb(231 186 114 / 50%);
+  border-radius: 28px;
+  font: 600 13px/1.1 system-ui, sans-serif;
+  background-color: rgb(13 14 18 / 76%);
+  color: var(--lime);
+  -webkit-tap-highlight-color: transparent;
+}
+.touch-controls button:active, .touch-controls button[aria-pressed=true] {
+  color: var(--stone-900);
+  background-color: var(--brass);
+}
+.touch-controls [data-control=stick] {
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  width: var(--stick);
+  height: var(--stick);
+  border-radius: 50%;
+  background: rgb(13 14 18 / 35%);
+  padding: 0;
+}
+.touch-controls [data-control=stick] span {
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: rgb(232 227 211 / 70%);
+  transition: transform 100ms ease-out;
+}
+.touch-controls [data-control=stick]:active span { transition: none; }
+.touch-tools, .touch-pings, .touch-actions, .touch-actions > div {
+  display: flex;
+  gap: 6px;
+}
+.touch-tools {
+  position: absolute;
+  left: var(--edge);
+  bottom: calc(var(--stick) + var(--edge) + 10px);
+}
+.touch-pings { position: absolute; bottom: calc(100% + 6px); left: 0; }
+.touch-pings button { padding: 0; background: var(--stone-900); }
+.touch-pings img { width: 28px; height: 28px; }
+.touch-actions {
+  position: absolute;
+  bottom: var(--edge);
+  right: var(--edge);
+  flex-direction: column;
+  align-items: flex-end;
+}
+.touch-actions > div { min-height: 44px; }
+.touch-actions button { min-width: 60px; }
+.touch-controls [data-control=throw] {
+  background-image: linear-gradient(#aa4b23, #aa4b23);
+  background-repeat: no-repeat;
+  color: white;
+}
+.touch-controls [data-control=use], .touch-controls [data-control=struggle] {
+  background-color: var(--brass);
+  color: var(--stone-900);
+  width: 126px;
+  min-height: 52px;
+  overflow-wrap: anywhere;
+}
+.touch-controls [data-control=struggle] {
+  position: absolute;
+  bottom: 19%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ember);
+  font-size: 16px;
+}

@@ -1,0 +1,10 @@
+{
+  // INV-04: no DOM lib and no ambient @types, so browser or Node globals fail to compile here.
+  // Tests need Node and Vitest types and are checked by tsconfig.test.json instead.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/**/*.ts", "src/**/*.json"]
+}

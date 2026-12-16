@@ -1,0 +1,18 @@
+{
+  "name": "@dada-mistri/map-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/exportCastle.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dada-mistri/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@dada-mistri/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p test/tsconfig.json"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/loaders": "^9.40.0",
+    "@dada-mistri/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

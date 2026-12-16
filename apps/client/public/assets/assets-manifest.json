@@ -1,0 +1,138 @@
+{
+  "files": [
+    "castle-visual.glb",
+    "icons/bottle.svg",
+    "icons/brick.svg",
+    "icons/bricks.svg",
+    "icons/bucket.svg",
+    "icons/cam_eye.svg",
+    "icons/cement.svg",
+    "icons/crest.svg",
+    "icons/dust_pouch.svg",
+    "icons/hose.svg",
+    "icons/key.svg",
+    "icons/mason_tools.svg",
+    "icons/ping_dada.svg",
+    "icons/ping_danger.svg",
+    "icons/ping_help.svg",
+    "icons/ping_item.svg",
+    "icons/sound_bait.svg",
+    "icons/symbol_arch.svg",
+    "icons/symbol_brick.svg",
+    "icons/symbol_compass.svg",
+    "icons/symbol_hammer.svg",
+    "icons/symbol_keystone.svg",
+    "icons/symbol_plumb.svg",
+    "icons/symbol_square.svg",
+    "icons/symbol_trowel.svg",
+    "icons/voice_off.svg",
+    "icons/voice_on.svg",
+    "models/bridge_deck.glb",
+    "models/dada_mistri.glb",
+    "models/item_bottle.glb",
+    "models/item_bricks.glb",
+    "models/item_cement.glb",
+    "models/item_dust_pouch.glb",
+    "models/item_hose.glb",
+    "models/item_mason_tools.glb",
+    "models/item_sound_bait.glb",
+    "models/item_throw_brick.glb",
+    "models/item_throw_bucket.glb",
+    "models/key_ornate.glb",
+    "models/puzzle_panel.glb",
+    "models/survivor.glb",
+    "textures/lime_dust.png",
+    "textures/mortar_fog.png",
+    "textures/plaster_worn_albedo.png",
+    "textures/plaster_worn_normal.png",
+    "textures/plaster_worn_roughness.png",
+    "textures/rusted_iron_albedo.png",
+    "textures/rusted_iron_normal.png",
+    "textures/rusted_iron_roughness.png",
+    "textures/stone_masonry_albedo.png",
+    "textures/stone_masonry_normal.png",
+    "textures/stone_masonry_roughness.png",
+    "textures/wet_mortar_albedo.png",
+    "textures/wet_mortar_normal.png",
+    "textures/wet_mortar_roughness.png",
+    "textures/wood_scaffolding_albedo.png",
+    "textures/wood_scaffolding_normal.png",
+    "textures/wood_scaffolding_roughness.png"
+  ],
+  "units": "metres",
+  "up": "+Y",
+  "characterForward": "+Z",
+  "storeyElevations": {
+    "1": 0,
+    "2": 4,
+    "3": 8,
+    "4": 12,
+    "5": 16
+  },
+  "slabThickness": 0.25,
+  "footprint": {
+    "x": [
+      -18,
+      18
+    ],
+    "z": [
+      -14,
+      14
+    ]
+  },
+  "materials": [
+    "stone_masonry",
+    "wet_mortar",
+    "wood_scaffolding",
+    "rusted_iron",
+    "plaster_worn"
+  ],
+  "rooms": [
+    [
+      "foyer",
+      "alcove",
+      "courtyard",
+      "antechamber",
+      "faucet_vault"
+    ],
+    [
+      "quarters",
+      "dining",
+      "gallery"
+    ],
+    [
+      "workshop",
+      "kiln",
+      "supply"
+    ],
+    [
+      "hall_north",
+      "hall_south",
+      "hidden_stash"
+    ],
+    [
+      "attic_west",
+      "belfry"
+    ]
+  ],
+  "placement": {
+    "bridge_deck": "Top centre at bridge_site. Span 3.2 m along Z, width 3.6 m along X. For progress fraction p, scale Z by p and place at z = 8.9 + 1.6*p. Hide at zero.",
+    "puzzle_panel": "Origin at centre of mounting surface, face toward +Z."
+  },
+  "nodes": {
+    "col_wall_<storey>_<kind>_<serial>": "Solid AABB within the named storey.",
+    "vis_slab_<storey>_<serial>": "Decorative floor and ceiling from floorY - 0.25 through floorY.",
+    "room_<storey>_<id>": "Transparent zone mesh, world floor at node origin Y.",
+    "tunnel_<storey>_<id>": "Transparent survivor-only crawl AABB. Clearance 0.84 m.",
+    "stair_shaft_<id>": "Single flight at lowest allowed landing. Pivot around local Y. extras.flights gives world start and end per flight.",
+    "wall_phase_<fromRoomId>__<toRoomId>": "Directed marker in extras.wallId. Split on double underscore after removing wall_phase_. Both IDs include room_<storey>_.",
+    "prop_small_<id>": "Light movable prop.",
+    "prop_heavy_<id>": "Heavy movable prop.",
+    "door_faucet_1": "Outer door, hinge origin.",
+    "door_faucet_2": "Inner door, hinge origin.",
+    "faucet_socket": "Hose attachment at floor level.",
+    "bridge_site": "Transparent chasm bounds at floor level. extras.gapZ and extras.exit give world crossing coordinates.",
+    "cell_<storey>_<id>": "Capture cage and lock.",
+    "vis_<id>": "Decorative mesh only."
+  }
+}
